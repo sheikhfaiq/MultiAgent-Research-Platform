@@ -1,0 +1,96 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = -1
+}
+
+
+model Goal {
+  id          String    @id @default(uuid())
+
+  title       String
+  description String?
+
+  status      String    @default("PENDING")
+
+  sessions    Session[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+
+model Session {
+  id          String    @id @default(uuid())
+
+  goalId      String
+  goal        Goal      @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  status      String    @default("RUNNING")
+
+  tasks       Task[]
+  agents      Agent[]
+  reports     Report[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+
+model Task {
+  id            String    @id @default(uuid())
+
+  sessionId     String
+  session       Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  title         String
+  description   String?
+
+  status        String    @default("PENDING")
+
+  dependencies  Json?
+
+  result        String?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+
+model Agent {
+  id            String    @id @default(uuid())
+
+  sessionId     String
+  session       Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  name          String
+
+  type          String
+
+  status        String    @default("IDLE")
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+
+model Report {
+  id            String    @id @default(uuid())
+
+  sessionId     String
+  session       Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  title         String
+
+  content       String
+
+  format        String
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}

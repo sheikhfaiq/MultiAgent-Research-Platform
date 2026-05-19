@@ -1,0 +1,12 @@
+from enum import Enum
+
+class SessionStatus(str, Enum):
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    PLANNING = "PLANNING"
+    RESEARCHING = "RESEARCHING"
+    VALIDATING = "VALIDATING"
+    CRITIQUING = "CRITIQUING"
+    REPORTING = "REPORTING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
